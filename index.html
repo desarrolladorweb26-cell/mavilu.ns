@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Silla libre — Gestión de Turnos</title>
 
+  <!-- Icono dinámico de la URL / Pestaña del navegador y App Instalable -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <meta id="meta-theme-color" name="theme-color" content="#0E1914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta id="meta-apple-title" name="apple-mobile-web-app-title" content="Silla libre" />
+
   <!-- Metadatos Open Graph / Redes Sociales para vista previa al compartir enlace -->
   <meta property="og:type" content="website" />
   <meta id="meta-og-title" property="og:title" content="¡Bienvenida a Nogal Estudio! — Reserva tu turno online" />
-  <meta id="meta-og-description" property="og:description" content="Reserva tu turno online en segundos. Elige el día, tu horario disponible y si prefieres atención en el local o a domicilio." />
+  <meta id="meta-og-description" property="og:description" content="Reserva tu turno online en segundos. Elige el día, tu horario disponible y el servicio que prefieras." />
   <meta id="meta-og-image" property="og:image" content="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta id="meta-tw-title" name="twitter:title" content="¡Bienvenida a Nogal Estudio! — Reserva tu turno online" />
-  <meta id="meta-tw-description" name="twitter:description" content="Reserva tu turno online en segundos. Elige el día, tu horario disponible y si prefieres atención en el local o a domicilio." />
+  <meta id="meta-tw-description" name="twitter:description" content="Reserva tu turno online en segundos. Elige el día, tu horario disponible y el servicio que prefieras." />
   <meta id="meta-tw-image" name="twitter:image" content="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" />
 
   <!-- Fuentes Google: Plus Jakarta Sans e Inter -->
@@ -85,17 +94,6 @@
     .animate-card {
       animation: fadeSlideUp 0.2s ease-out forwards;
     }
-
-    /* Ruta punteada en mapa interactivo */
-    .route-dash {
-      stroke-dasharray: 7 7;
-      animation: dashMove 18s linear infinite;
-    }
-    @keyframes dashMove {
-      to {
-        stroke-dashoffset: -140;
-      }
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-green selection:text-brand-dark overflow-x-hidden">
@@ -109,14 +107,16 @@
         <!-- Fila 1: Marca, Estudio, Estado de Base de Datos y Acciones -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <!-- Isotipo Silla Libre -->
-            <div class="w-10 h-10 rounded-xl bg-brand-surface border border-white/10 flex items-center justify-center relative shrink-0">
-              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 19v2" />
-                <path d="M18 19v2" />
-                <path d="M6 15h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2Z" />
-                <path d="M8 15V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8" />
-              </svg>
+            <!-- Isotipo / Logo Editable de Portada y Cabecera -->
+            <div id="header-brand-logo-box" class="w-10 h-10 rounded-xl bg-brand-surface border border-white/10 flex items-center justify-center relative shrink-0 overflow-visible">
+              <div id="header-brand-logo-inner" class="w-full h-full rounded-xl overflow-hidden flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 19v2" />
+                  <path d="M18 19v2" />
+                  <path d="M6 15h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2Z" />
+                  <path d="M8 15V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8" />
+                </svg>
+              </div>
               <span class="w-4 h-4 rounded-full bg-brand-green text-brand-dark flex items-center justify-center absolute -top-1 -right-1 shadow-sm">
                 <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12" />
@@ -138,7 +138,7 @@
           </div>
 
           <!-- Botones Superiores -->
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <!-- Controles exclusivos del Administrador -->
             <div id="admin-header-actions" class="flex items-center gap-1.5 sm:gap-2">
               <button
@@ -189,6 +189,18 @@
               </button>
             </div>
 
+            <!-- Botón Instalar / Descargar App (visible para Admin y Clientas) -->
+            <button
+              type="button"
+              id="btn-header-install"
+              onclick="openInstallAppModal()"
+              title="Instalar aplicación en el celular o descargar"
+              class="px-2.5 h-9 rounded-xl bg-brand-green/15 border border-brand-green/40 text-brand-green hover:bg-brand-green hover:text-brand-dark text-[11px] font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer"
+            >
+              <span>📲</span>
+              <span>Instalar</span>
+            </button>
+
             <!-- Botón discreto para desbloquear Modo Administrador cuando está en Vista Clienta -->
             <button
               type="button"
@@ -220,7 +232,7 @@
               type="button"
               onclick="openSettingsModal()"
               id="btn-header-settings"
-              title="Configurar margen y editar página"
+              title="Ajustes y editar página"
               class="w-7 h-7 rounded-lg bg-brand-surface border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95 cursor-pointer"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -459,33 +471,27 @@
           </div>
         </div>
 
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Elegir del catálogo (opcional)</label>
+          <select id="input-catalog-preset" onchange="applyCatalogPresetToAdminForm(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-green text-xs font-semibold">
+            <option value="">-- Personalizado / Escribir manual --</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Servicio</label>
+          <input id="input-service" type="text" required placeholder="Ej. Manicura + Kapping" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
+        </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Servicio</label>
-            <input id="input-service" type="text" required placeholder="Ej. Manicura + Kapping" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
+            <label class="block font-semibold text-slate-700 mb-1">⏱️ Tiempo / Duración</label>
+            <input id="input-duration" type="text" required value="50 min" placeholder="Ej. 50 min / 1h 15m" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
           </div>
           <div>
             <label class="block font-semibold text-slate-700 mb-1">Valor ($)</label>
             <input id="input-price" type="number" required value="950" min="0" step="50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
           </div>
-        </div>
-
-        <!-- Modalidad: A domicilio o En el local -->
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Modalidad de atención</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btn-mod-domicilio" onclick="setFormModality('domicilio')" class="py-2.5 rounded-xl border-2 border-brand-green bg-brand-greenSoft text-brand-greenText font-bold transition cursor-pointer">
-              🚗 A domicilio
-            </button>
-            <button type="button" id="btn-mod-local" onclick="setFormModality('local')" class="py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold transition cursor-pointer">
-              🏪 En el local
-            </button>
-          </div>
-        </div>
-
-        <div id="address-field-group">
-          <label class="block font-semibold text-slate-700 mb-1">Dirección del cliente</label>
-          <input id="input-address" type="text" placeholder="Ej. Av. Italia 3420" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
         </div>
 
         <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenDark text-brand-dark font-display font-bold text-sm py-3 rounded-xl shadow-md transition active:scale-98 mt-2 cursor-pointer">
@@ -520,9 +526,57 @@
       </div>
 
       <form id="site-editor-form" onsubmit="handleSaveSiteSettings(event)" class="p-5 overflow-y-auto space-y-4 text-xs">
-        <!-- Sección 1: Identidad de Marca y Estudio -->
+        <!-- Sección 1: Identidad de Marca, Logos (Portada y URL) y Estudio -->
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">1. Marca y Estudio</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">1. Marca, Logos (Portada y URL) y Estudio</p>
+
+          <!-- Editor del Logo Principal (Cabecera, URL Favicon y App Instalable) -->
+          <div class="bg-white p-3 rounded-xl border border-slate-200/90 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-800 text-xs">🖼️ Logo Principal (Cabecera, URL y App)</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1 rounded-lg bg-brand-dark hover:opacity-90 text-brand-green font-bold text-[11px] cursor-pointer transition active:scale-95">
+                  <span>📁 Subir logo</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onchange="handleImageFileUpload(event, 'edit-header-logo-url', updateHeaderLogoSettingsPreview)"
+                    class="hidden"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onclick="resetHeaderLogoToDefault()"
+                  class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-[10px] cursor-pointer"
+                  title="Volver al ícono original"
+                >
+                  Restaurar
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div id="settings-header-logo-preview" class="w-11 h-11 rounded-xl bg-brand-dark text-brand-green border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                <!-- Vista previa dinámica -->
+              </div>
+              <input
+                id="edit-header-logo-url"
+                type="text"
+                oninput="updateHeaderLogoSettingsPreview()"
+                placeholder="Sube un archivo o pega la URL del logo para cabecera y pestaña..."
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-green text-xs"
+              />
+            </div>
+
+            <button
+              type="button"
+              onclick="syncHeaderLogoWithClientCover()"
+              class="w-full py-1.5 px-2.5 rounded-lg bg-brand-greenSoft/70 hover:bg-brand-greenSoft text-brand-greenText font-bold text-[11px] transition cursor-pointer"
+            >
+              🔄 Aplicar este mismo logo también en la Portada de Clientas
+            </button>
+          </div>
+
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Nombre principal</label>
@@ -544,8 +598,8 @@
             </div>
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Nombre del local en el mapa</label>
-            <input id="edit-local-name" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-green text-xs" />
+            <label class="block font-semibold text-slate-700 mb-1">Ubicación / Dirección del estudio</label>
+            <input id="edit-local-name" type="text" required placeholder="Ej. En el estudio" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-green text-xs" />
           </div>
         </div>
 
@@ -716,21 +770,10 @@
           </div>
         </div>
 
-        <!-- Sección 6: Tiempo de Margen -->
-        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">6. Margen de Traslado a Domicilio</p>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="setGlobalMargin(5)" class="margin-opt py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold hover:border-brand-green cursor-pointer">+5 min</button>
-            <button type="button" onclick="setGlobalMargin(10)" class="margin-opt py-2 rounded-xl border-2 border-brand-green bg-brand-greenSoft text-brand-greenText text-xs font-bold cursor-pointer">+10 min</button>
-            <button type="button" onclick="setGlobalMargin(15)" class="margin-opt py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold hover:border-brand-green cursor-pointer">+15 min</button>
-            <button type="button" onclick="setGlobalMargin(20)" class="margin-opt py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold hover:border-brand-green cursor-pointer">+20 min</button>
-          </div>
-        </div>
-
-        <!-- Sección 7: WhatsApp y Respuestas Automáticas -->
+        <!-- Sección 6: WhatsApp y Respuestas Automáticas -->
         <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">7. WhatsApp y Respuestas Automáticas</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">6. WhatsApp y Respuestas Automáticas</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input
                 id="edit-wa-enabled"
@@ -790,12 +833,12 @@
           </div>
         </div>
 
-        <!-- Sección 8: Robot de Preguntas Frecuentes (Auto-editable) -->
+        <!-- Sección 7: Robot de Preguntas Frecuentes (Auto-editable) -->
         <div id="settings-faq-section" class="bg-slate-900/5 p-3.5 rounded-2xl border border-slate-300/80 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <span class="text-sm">🤖</span>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-800">8. Robot Preguntas Frecuentes</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-800">7. Robot Preguntas Frecuentes</p>
             </div>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input
@@ -855,13 +898,13 @@
             <input
               id="new-faq-question-input"
               type="text"
-              placeholder="Pregunta (ej. ¿Atienden a domicilio?)"
+              placeholder="Pregunta (ej. ¿Qué medios de pago aceptan?)"
               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:border-brand-green text-xs"
             />
             <input
               id="new-faq-keywords-input"
               type="text"
-              placeholder="Palabras clave separadas por coma (ej. domicilio, casa, traslado)"
+              placeholder="Palabras clave separadas por coma (ej. pago, transferencia, efectivo, tarjeta)"
               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none focus:border-brand-green text-xs"
             />
             <textarea
@@ -880,10 +923,10 @@
           </div>
         </div>
 
-        <!-- Sección 9: Limpiar Datos de Borrador / Prueba -->
+        <!-- Sección 8: Limpiar Datos de Borrador / Prueba -->
         <div class="bg-red-50/70 p-3.5 rounded-2xl border border-red-200/80 space-y-2.5">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">9. Base de Datos y Borradores</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">8. Base de Datos y Borradores</p>
             <span id="draft-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">0 turnos</span>
           </div>
           <p class="text-[11px] text-slate-600 leading-relaxed">
@@ -891,7 +934,7 @@
           </p>
           <div class="bg-white/80 px-2.5 py-1.5 rounded-lg border border-red-100 text-[10px] text-slate-500 break-all">
             <span class="font-semibold text-slate-700">Estado de base de datos:</span>
-            <span id="db-user-id-label">Base de datos local sincronizada</span>
+            <span id="db-user-id-label">Conectado a turnos-mavi</span>
           </div>
           <button
             type="button"
@@ -903,10 +946,10 @@
           </button>
         </div>
 
-        <!-- Sección 10: Enlace para Clientas y Seguridad Admin -->
+        <!-- Sección 9: Enlace para Clientas y Seguridad Admin -->
         <div class="bg-brand-greenSoft/60 p-3.5 rounded-2xl border border-brand-green/40 space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-greenText">10. Presentación y Enlace Clientas</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-greenText">9. Presentación y Enlace Clientas</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input
                 id="edit-client-welcome-enabled"
@@ -1060,16 +1103,16 @@
           </button>
         </div>
 
-        <!-- Sección 11: Catálogo de Servicios con Precios y Duración -->
+        <!-- Sección 10: Catálogo de Servicios con Precios y Tiempo Editable -->
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">11. Catálogo de Servicios y Precios</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">10. Catálogo de Servicios, Tiempo y Precios</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="edit-catalog-enabled" type="checkbox" checked class="w-4 h-4 rounded accent-brand-green" />
               <span class="text-[11px] font-bold text-slate-700">Visible</span>
             </label>
           </div>
-          <p class="text-[11px] text-slate-500">Al tocar un servicio en la web, la clienta autocompleta su reserva con el precio y categoría.</p>
+          <p class="text-[11px] text-slate-500">Edita el nombre, tiempo estimado y precio de cada servicio. Al tocarlo, la clienta autocompleta su reserva.</p>
 
           <div id="settings-services-list" class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
             <!-- Renderizado dinámicamente -->
@@ -1082,8 +1125,22 @@
               <select id="new-srv-category" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs"></select>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <input id="new-srv-duration" type="text" placeholder="Duración (ej. 60 min)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
-              <input id="new-srv-price" type="number" min="0" step="50" placeholder="Precio ($)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">⏱️ Tiempo / Duración</label>
+                <input id="new-srv-duration" type="text" value="50 min" placeholder="Ej. 50 min / 1h 15m" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Precio ($)</label>
+                <input id="new-srv-price" type="number" min="0" step="50" placeholder="Precio ($)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold" />
+              </div>
+            </div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-[10px] text-slate-400 font-semibold">Tiempo rápido:</span>
+              <button type="button" onclick="document.getElementById('new-srv-duration').value='30 min'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-greenSoft text-[10px] font-bold text-slate-700 cursor-pointer">30 min</button>
+              <button type="button" onclick="document.getElementById('new-srv-duration').value='45 min'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-greenSoft text-[10px] font-bold text-slate-700 cursor-pointer">45 min</button>
+              <button type="button" onclick="document.getElementById('new-srv-duration').value='60 min'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-greenSoft text-[10px] font-bold text-slate-700 cursor-pointer">60 min</button>
+              <button type="button" onclick="document.getElementById('new-srv-duration').value='1h 15m'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-greenSoft text-[10px] font-bold text-slate-700 cursor-pointer">1h 15m</button>
+              <button type="button" onclick="document.getElementById('new-srv-duration').value='1h 30m'" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-greenSoft text-[10px] font-bold text-slate-700 cursor-pointer">1h 30m</button>
             </div>
             <input id="new-srv-desc" type="text" placeholder="Descripción breve (opcional)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs" />
             <button type="button" onclick="addCatalogService()" class="w-full py-2 rounded-lg bg-brand-dark hover:opacity-90 text-brand-green font-bold text-xs cursor-pointer">
@@ -1092,10 +1149,10 @@
           </div>
         </div>
 
-        <!-- Sección 12: Galería de Trabajos (Portafolio desde archivos) -->
+        <!-- Sección 11: Galería de Trabajos (Portafolio desde archivos) -->
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">12. Galería de Trabajos (Portafolio)</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">11. Galería de Trabajos (Portafolio)</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
               <input id="edit-gallery-enabled" type="checkbox" checked class="w-4 h-4 rounded accent-brand-green" />
               <span class="text-[11px] font-bold text-slate-700">Visible</span>
@@ -1118,9 +1175,9 @@
           </div>
         </div>
 
-        <!-- Sección 13: Promoción Destacada y Tarjeta de Fidelidad -->
+        <!-- Sección 12: Promoción Destacada y Tarjeta de Fidelidad -->
         <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80 space-y-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">13. Promociones y Tarjeta de Fidelidad</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">12. Promociones y Tarjeta de Fidelidad</p>
 
           <div class="bg-white p-2.5 rounded-xl border border-amber-200/70 space-y-2">
             <div class="flex items-center justify-between">
@@ -1150,10 +1207,10 @@
           </div>
         </div>
 
-        <!-- Sección 14: Reserva con Seña / Alias Copiable -->
+        <!-- Sección 13: Reserva con Seña / Alias Copiable -->
         <div class="bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200/80 space-y-2.5">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-900">14. Seña y Alias / CVU Copiable</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-900">13. Seña y Alias / CVU Copiable</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer">
               <input id="edit-deposit-enabled" type="checkbox" checked class="w-4 h-4 rounded accent-sky-600" />
               <span class="text-[11px] font-bold text-sky-900">Mostrar</span>
@@ -1175,10 +1232,10 @@
           </div>
         </div>
 
-        <!-- Sección 15: Reseñas de Clientas y Reglas del Estudio -->
+        <!-- Sección 14: Reseñas de Clientas y Reglas del Estudio -->
         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">15. Reseñas y Reglas del Estudio</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">14. Reseñas y Reglas del Estudio</p>
             <label class="inline-flex items-center gap-1.5 cursor-pointer">
               <input id="edit-reviews-enabled" type="checkbox" checked class="w-4 h-4 rounded accent-brand-green" />
               <span class="text-[11px] font-bold text-slate-700">Reseñas</span>
@@ -1216,11 +1273,11 @@
           </div>
         </div>
 
-        <!-- Sección 16: Código QR Descargable para Local e Instagram -->
+        <!-- Sección 15: Código QR Descargable para Local e Instagram -->
         <div class="bg-brand-dark text-white p-4 rounded-2xl border border-white/10 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-green">16. Código QR de Turnos</p>
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-brand-green">15. Código QR de Turnos</p>
               <h4 class="font-display font-bold text-sm">Para tu mesa de trabajo o Instagram</h4>
             </div>
           </div>
@@ -1240,6 +1297,33 @@
                 ⬇️ Descargar Código QR
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Sección 16: App Instalable y Descarga de Respaldo -->
+        <div class="bg-slate-900/5 p-3.5 rounded-2xl border border-slate-300/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-800">16. App Instalable y Descarga</p>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-brand-greenSoft text-brand-greenText">PWA Lista</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Instala tu página como aplicación con tu logo en el celular o computadora, o descarga una copia lista para subir a GitHub/Vercel.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="closeModal('margin-modal'); openInstallAppModal();"
+              class="py-2.5 px-3 rounded-xl bg-brand-dark hover:opacity-90 text-brand-green font-bold text-xs transition cursor-pointer"
+            >
+              📲 Instalar App
+            </button>
+            <button
+              type="button"
+              onclick="downloadStandaloneHtmlFile()"
+              class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-xs transition cursor-pointer"
+            >
+              📥 Descargar HTML
+            </button>
           </div>
         </div>
 
@@ -1393,7 +1477,7 @@
         <input
           id="faq-user-input"
           type="text"
-          placeholder="Escribe una duda (ej. horarios, domicilio, uñas)..."
+          placeholder="Escribe una duda (ej. horarios, pagos, uñas)..."
           class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-green text-xs"
         />
         <button
@@ -1407,28 +1491,23 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 7: MAPA DE TRASLADO ==================== -->
+  <!-- ==================== MODAL 7: MAPA DE REFERENCIA ==================== -->
   <div id="map-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-card">
       <div class="bg-brand-dark text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[11px] uppercase tracking-wider text-brand-green font-bold">Ruta a Domicilio</span>
-          <h3 id="map-client-name" class="font-display font-bold text-base">Clienta</h3>
+          <span class="text-[11px] uppercase tracking-wider text-brand-green font-bold">Ubicación</span>
+          <h3 id="map-client-name" class="font-display font-bold text-base">Estudio</h3>
         </div>
         <button type="button" onclick="closeModal('map-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">✕</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
         <div class="bg-slate-100 rounded-2xl p-4 border border-slate-200 relative overflow-hidden">
           <div class="flex items-center justify-between mb-3">
-            <span id="map-origin-badge" class="px-2.5 py-1 rounded-full bg-brand-dark text-white font-bold text-[11px]">Tu local</span>
-            <span id="map-route-pill" class="px-2.5 py-1 rounded-full bg-brand-green text-brand-dark font-bold text-[11px]">5 min · 0,8 km</span>
+            <span id="map-origin-badge" class="px-2.5 py-1 rounded-full bg-brand-dark text-white font-bold text-[11px]">En el estudio</span>
+            <span id="map-route-pill" class="px-2.5 py-1 rounded-full bg-brand-green text-brand-dark font-bold text-[11px]">Ubicación</span>
           </div>
-          <svg class="w-full h-24" viewBox="0 0 300 80" fill="none">
-            <path d="M 25 60 Q 150 10 275 35" stroke="#EA5833" stroke-width="4" stroke-linecap="round" class="route-dash" />
-            <circle cx="25" cy="60" r="7" fill="#0E1914" />
-            <circle cx="275" cy="35" r="7" fill="#EA5833" />
-          </svg>
-          <p id="map-client-address" class="font-semibold text-slate-800 mt-1">Dirección del cliente</p>
+          <p id="map-client-address" class="font-semibold text-slate-800 mt-1">Dirección del estudio</p>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -1620,7 +1699,95 @@
     </div>
   </div>
 
-  <!-- ==================== BASE DE DATOS EN LA NUBE (LISTA PARA GITHUB / VERCEL) ==================== -->
+  <!-- ==================== MODAL 11: INSTALAR APLICACIÓN / DESCARGAR ==================== -->
+  <div id="install-app-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-card max-h-[92vh] flex flex-col">
+      <div class="bg-brand-dark text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider text-brand-green font-bold">Acceso Directo en Pantalla</span>
+          <h3 class="font-display font-bold text-base">Instalar o Descargar App</h3>
+        </div>
+        <button type="button" onclick="closeModal('install-app-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs">
+        <!-- Vista previa del ícono y nombre de la app instalada -->
+        <div class="bg-brand-dark text-white rounded-2xl p-4 border border-white/10 flex items-center gap-3.5">
+          <div id="install-modal-icon-preview" class="w-14 h-14 rounded-2xl bg-brand-surface border-2 border-brand-green flex items-center justify-center overflow-hidden shrink-0">
+            <!-- Ícono generado dinámicamente -->
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-green block">Aplicación Web</span>
+            <h4 id="install-modal-app-name" class="font-display font-extrabold text-base truncate">Silla libre · Nogal Estudio</h4>
+            <p class="text-[11px] text-slate-400 truncate">Se abre a pantalla completa con tu logo</p>
+          </div>
+        </div>
+
+        <!-- Botón de instalación directa (cuando el navegador lo soporta) -->
+        <div id="native-install-box" class="space-y-2">
+          <button
+            type="button"
+            id="btn-trigger-native-install"
+            onclick="triggerNativeAppInstall()"
+            class="w-full py-3.5 px-4 rounded-2xl bg-brand-green hover:bg-brand-greenDark text-brand-dark font-display font-extrabold text-sm shadow-md transition active:scale-98 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>⚡ Instalar App en este dispositivo</span>
+          </button>
+          <p id="native-install-hint" class="text-[11px] text-slate-500 text-center">
+            Si no aparece la ventana automática, sigue los pasos rápidos según tu celular:
+          </p>
+        </div>
+
+        <!-- Pasos rápidos Android / iPhone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-slate-900 flex items-center gap-1.5">
+              <span>🤖</span>
+              <span>Android / Chrome</span>
+            </p>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              1. Toca el menú <strong>⋮</strong> arriba a la derecha.<br/>
+              2. Elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 space-y-1">
+            <p class="font-display font-bold text-slate-900 flex items-center gap-1.5">
+              <span>🍎</span>
+              <span>iPhone / Safari</span>
+            </p>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              1. Toca el botón <strong>Compartir ⬆️</strong> abajo.<br/>
+              2. Selecciona <strong>"Agregar a inicio"</strong> y pulsa <strong>Agregar</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Descarga directa de archivos -->
+        <div class="pt-2 border-t border-slate-200 space-y-2">
+          <p class="text-[11px] font-bold text-slate-700">Descarga directa en tu dispositivo:</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="downloadStandaloneHtmlFile()"
+              class="py-2.5 px-3 rounded-xl bg-brand-dark hover:opacity-90 text-brand-green font-bold text-[11px] transition active:scale-98 cursor-pointer"
+            >
+              📥 Descargar Página (.html)
+            </button>
+            <button
+              type="button"
+              onclick="downloadBackupJsonFile()"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] transition active:scale-98 cursor-pointer"
+            >
+              💾 Descargar Respaldo (.json)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BASE DE DATOS EN LA NUBE (TURNOS-MAVI CONECTADO) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -1942,8 +2109,9 @@
       brandMain: 'Silla',
       brandAccent: 'libre',
       brandSubtitle: 'Nogal Estudio',
+      headerLogoUrl: '',
       monthLabel: '',
-      localName: 'Tu local',
+      localName: 'En el estudio',
       proName: 'Lucia',
       proRole: 'Uñas & Pedicuría',
       proAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=160&q=80',
@@ -1967,13 +2135,13 @@
         },
         {
           id: 'wa-2',
-          title: 'En camino a domicilio',
-          message: '¡Hola {cliente}! 🚗 Ya estoy saliendo hacia tu domicilio para tu turno de {servicio} de las {hora} hs. ¡Nos vemos en unos minutos!'
+          title: 'Recordatorio de cita',
+          message: '¡Hola {cliente}! ✨ Te recordamos tu cita de {servicio} hoy a las {hora} hs en {estudio}. Por cualquier consulta avísanos por aquí.'
         },
         {
           id: 'wa-3',
-          title: 'Recordatorio de cita',
-          message: '¡Hola {cliente}! ✨ Te recordamos tu cita de {servicio} hoy a las {hora} hs. Por cualquier consulta avísanos por aquí.'
+          title: 'Agradecimiento post-turno',
+          message: '¡Gracias por visitarnos hoy en {estudio}, {cliente}! 💅 Esperamos que hayas disfrutado tu servicio de {servicio}.'
         }
       ],
       botEnabled: true,
@@ -1995,12 +2163,6 @@
         },
         {
           id: 'faq-3',
-          question: '¿Atienden a domicilio?',
-          keywords: 'domicilio, casa, traslado, direccion, viajan',
-          answer: '¡Sí! Realizamos atención tanto en {estudio} como a domicilio, calculando el tiempo de traslado automáticamente.'
-        },
-        {
-          id: 'faq-4',
           question: '¿Cómo reservo o reprogramo?',
           keywords: 'reservar, agendar, cancelar, cambiar, reprogramar',
           answer: 'Puedes elegir tu horario libre desde la agenda y confirmar al instante, o enviarnos un WhatsApp para reprogramar.'
@@ -2012,7 +2174,7 @@
       clientMediaStyle: 'logo',
       clientLogoUrl: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=400&q=80',
       clientWelcomeTitle: '¡Bienvenida a Nogal Estudio!',
-      clientWelcomeText: 'Reserva tu turno online en segundos. Elige el día, tu horario disponible y si prefieres atención en el local o a domicilio.',
+      clientWelcomeText: 'Reserva tu turno online en segundos. Elige el día, tu horario disponible y el servicio que prefieras.',
       catalogEnabled: true,
       servicesCatalog: [
         {
@@ -2081,7 +2243,7 @@
           id: 'rev-2',
           author: 'Mariana C.',
           stars: 5,
-          text: 'Excelente atención y súper prolija tanto en el estudio como a domicilio. ¡Súper recomendable!'
+          text: 'Excelente atención y súper prolija en cada detalle del estudio. ¡Súper recomendable!'
         }
       ],
       policiesEnabled: true,
@@ -2102,13 +2264,12 @@
           clientPhone: '341 555 0192',
           initials: 'CP',
           service: 'Uñas esculpidas + Nail Art',
+          duration: '1h 15m',
           category: 'Uñas',
           staff: 'Lucia',
           price: 1100,
-          modality: 'domicilio',
-          address: 'Av. Brasil 2890',
-          travelMin: 8,
-          distanceKm: '1,4',
+          modality: 'local',
+          address: 'En el estudio',
           completed: false
         },
         {
@@ -2119,13 +2280,12 @@
           clientPhone: '341 555 0481',
           initials: 'LS',
           service: 'Pedicuría estética',
+          duration: '60 min',
           category: 'Pedicuria',
           staff: 'Lucia',
           price: 800,
           modality: 'local',
-          address: 'En el local',
-          travelMin: 0,
-          distanceKm: '0',
+          address: 'En el estudio',
           completed: false
         },
         {
@@ -2136,13 +2296,12 @@
           clientPhone: '341 555 0823',
           initials: 'MC',
           service: 'Esmaltado semipermanente',
+          duration: '50 min',
           category: 'Uñas',
           staff: 'Lucia',
           price: 1000,
           modality: 'local',
-          address: 'En el local',
-          travelMin: 0,
-          distanceKm: '0',
+          address: 'En el estudio',
           completed: false
         }
       ];
@@ -2155,6 +2314,9 @@
     let latestShareCardBlob = null;
     let clearDraftConfirmTimeout = null;
     let toastTimer = null;
+    let deferredInstallPrompt = null;
+    let currentManifestBlobUrl = null;
+    let currentAppIconDataUrl = '';
 
     const initialToday = new Date();
     let state = {
@@ -2164,15 +2326,14 @@
       selectedCategory: 'Todos',
       showMoney: true,
       marginMinutes: 10,
-      formModality: 'domicilio',
       isClientMode: false,
       adminViewMode: 'confirmed-grid',
       adminConfirmedFilter: 'all',
       clientSelectedTime: '',
-      clientModality: 'local',
       clientSelectedServiceId: '',
       clientCustomServiceMode: false,
       clientSelectedServicePrice: 950,
+      clientSelectedServiceDuration: '50 min',
       lastClientBooking: null
     };
 
@@ -2334,9 +2495,257 @@
       const ogImg = document.getElementById('meta-og-image');
       if (ogTitle) ogTitle.setAttribute('content', `${siteConfig.clientWelcomeTitle || siteConfig.brandSubtitle} — Reserva tu turno online`);
       if (ogDesc) ogDesc.setAttribute('content', siteConfig.clientWelcomeText || '');
-      if (ogImg && siteConfig.clientLogoUrl) ogImg.setAttribute('content', siteConfig.clientLogoUrl);
+      if (ogImg && (siteConfig.clientLogoUrl || siteConfig.headerLogoUrl)) {
+        ogImg.setAttribute('content', siteConfig.clientLogoUrl || siteConfig.headerLogoUrl);
+      }
 
-      updateMarginButtonsUI();
+      renderHeaderBrandLogo();
+      updateFaviconAndManifest();
+    }
+
+    function renderHeaderBrandLogo() {
+      const innerEl = document.getElementById('header-brand-logo-inner');
+      if (!innerEl) return;
+
+      const logoUrl = (siteConfig.headerLogoUrl || '').trim();
+      if (logoUrl) {
+        innerEl.innerHTML = `
+          <img
+            src="${escapeHtml(logoUrl)}"
+            alt="${escapeHtml(siteConfig.brandSubtitle || 'Logo')}"
+            onerror="this.onerror=null;this.parentElement.innerHTML='<span class=\\'font-display font-extrabold text-xs text-brand-green\\'>${escapeHtml(getInitials(siteConfig.brandSubtitle || siteConfig.brandMain))}</span>';"
+            class="w-full h-full object-cover"
+          />
+        `;
+      } else {
+        innerEl.innerHTML = `
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 19v2" />
+            <path d="M18 19v2" />
+            <path d="M6 15h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2Z" />
+            <path d="M8 15V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8" />
+          </svg>
+        `;
+      }
+    }
+
+    function generateBrandAppIconDataUrl(size = 192) {
+      return new Promise(resolve => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const darkColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-dark').trim() || '#0E1914';
+        const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-accent-rgb').trim() || '102 230 25';
+        const parts = accentRgb.split(/\s+/);
+        const accentColor = parts.length === 3 ? `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})` : '#66E619';
+
+        ctx.fillStyle = darkColor;
+        drawRoundRect(ctx, 0, 0, size, size, Math.round(size * 0.22));
+        ctx.fill();
+
+        const candidateLogo = (siteConfig.headerLogoUrl || siteConfig.clientLogoUrl || '').trim();
+
+        const finishDefault = () => {
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = Math.max(4, Math.round(size * 0.04));
+          drawRoundRect(ctx, Math.round(size * 0.08), Math.round(size * 0.08), Math.round(size * 0.84), Math.round(size * 0.84), Math.round(size * 0.18));
+          ctx.stroke();
+
+          ctx.fillStyle = accentColor;
+          ctx.font = `800 ${Math.round(size * 0.36)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(getInitials(siteConfig.brandSubtitle || siteConfig.brandMain), size / 2, size / 2 + 2);
+          resolve(canvas.toDataURL('image/png'));
+        };
+
+        if (candidateLogo) {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            ctx.save();
+            drawRoundRect(ctx, Math.round(size * 0.06), Math.round(size * 0.06), Math.round(size * 0.88), Math.round(size * 0.88), Math.round(size * 0.18));
+            ctx.clip();
+            ctx.drawImage(img, Math.round(size * 0.06), Math.round(size * 0.06), Math.round(size * 0.88), Math.round(size * 0.88));
+            ctx.restore();
+
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = Math.max(3, Math.round(size * 0.03));
+            drawRoundRect(ctx, Math.round(size * 0.06), Math.round(size * 0.06), Math.round(size * 0.88), Math.round(size * 0.88), Math.round(size * 0.18));
+            ctx.stroke();
+
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.onerror = () => finishDefault();
+          img.src = candidateLogo;
+        } else {
+          finishDefault();
+        }
+      });
+    }
+
+    async function updateFaviconAndManifest() {
+      const appTitle = `${siteConfig.brandMain || 'Silla'} ${siteConfig.brandAccent || 'libre'} — ${siteConfig.brandSubtitle || 'Gestión de Turnos'}`;
+      const shortTitle = siteConfig.brandSubtitle || `${siteConfig.brandMain || 'Silla'} ${siteConfig.brandAccent || 'libre'}`;
+      document.title = appTitle;
+
+      const appleTitleMeta = document.getElementById('meta-apple-title');
+      if (appleTitleMeta) appleTitleMeta.setAttribute('content', shortTitle);
+
+      const darkColor = getComputedStyle(document.documentElement).getPropertyValue('--brand-dark').trim() || '#0E1914';
+      const themeMeta = document.getElementById('meta-theme-color');
+      if (themeMeta) themeMeta.setAttribute('content', darkColor);
+
+      const icon192 = await generateBrandAppIconDataUrl(192);
+      const icon512 = await generateBrandAppIconDataUrl(512);
+      currentAppIconDataUrl = icon192;
+
+      const favLink = document.getElementById('dynamic-favicon');
+      const appleLink = document.getElementById('dynamic-apple-icon');
+      if (favLink) favLink.href = icon192;
+      if (appleLink) appleLink.href = icon192;
+
+      const manifestObj = {
+        name: appTitle,
+        short_name: shortTitle.slice(0, 20),
+        description: siteConfig.clientWelcomeText || 'Gestión de turnos y reservas online',
+        start_url: window.location.href,
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: darkColor,
+        theme_color: darkColor,
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+
+      try {
+        if (currentManifestBlobUrl) {
+          URL.revokeObjectURL(currentManifestBlobUrl);
+        }
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        currentManifestBlobUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = currentManifestBlobUrl;
+      } catch (e) {
+        console.warn('No se pudo actualizar el manifiesto PWA:', e);
+      }
+    }
+
+    function registerInlineServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+
+      const swCode = `
+        self.addEventListener('install', (event) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', (event) => {
+          event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+        });
+      `;
+
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (e) {}
+    }
+
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      const hintEl = document.getElementById('native-install-hint');
+      if (hintEl) {
+        hintEl.textContent = '¡Listo! Pulsa el botón verde para instalarla directamente en tu pantalla de inicio.';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('¡Aplicación instalada en tu dispositivo!');
+    });
+
+    function openInstallAppModal() {
+      const nameEl = document.getElementById('install-modal-app-name');
+      const iconBox = document.getElementById('install-modal-icon-preview');
+      if (nameEl) {
+        nameEl.textContent = `${siteConfig.brandMain || 'Silla'} ${siteConfig.brandAccent || 'libre'} · ${siteConfig.brandSubtitle || 'Estudio'}`;
+      }
+      if (iconBox) {
+        const logoUrl = (siteConfig.headerLogoUrl || siteConfig.clientLogoUrl || '').trim();
+        if (logoUrl) {
+          iconBox.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="App Icon" class="w-full h-full object-cover" />`;
+        } else if (currentAppIconDataUrl) {
+          iconBox.innerHTML = `<img src="${currentAppIconDataUrl}" alt="App Icon" class="w-full h-full object-cover" />`;
+        } else {
+          iconBox.innerHTML = `<span class="font-display font-extrabold text-base text-brand-green">${escapeHtml(getInitials(siteConfig.brandSubtitle))}</span>`;
+        }
+      }
+      openModal('install-app-modal');
+    }
+
+    async function triggerNativeAppInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          closeModal('install-app-modal');
+          showToast('Instalando aplicación...');
+        }
+        return;
+      }
+
+      showToast('Usa el menú de tu navegador → "Agregar a pantalla de inicio"');
+    }
+
+    function downloadStandaloneHtmlFile() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Archivo index.html descargado');
+      } catch (e) {
+        showToast('No se pudo descargar el archivo HTML');
+      }
+    }
+
+    function downloadBackupJsonFile() {
+      try {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          siteConfig,
+          appointments,
+          marginMinutes: state.marginMinutes
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `respaldo-${(siteConfig.brandSubtitle || 'turnos').toLowerCase().replace(/\s+/g, '-')}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Respaldo de datos descargado');
+      } catch (e) {
+        showToast('Error al generar respaldo');
+      }
     }
 
     function selectAccentPreset(presetName) {
@@ -2353,25 +2762,6 @@
       applyThemeAndBrand();
       saveState();
       showToast('Color de cabecera actualizado');
-    }
-
-    function setGlobalMargin(minutes) {
-      state.marginMinutes = Number(minutes || 10);
-      updateMarginButtonsUI();
-      saveState();
-      renderTimeline();
-      showToast(`Margen de traslado: +${state.marginMinutes} min`);
-    }
-
-    function updateMarginButtonsUI() {
-      document.querySelectorAll('.margin-opt').forEach(btn => {
-        const val = parseInt(btn.textContent.replace(/\D/g, ''), 10);
-        if (val === state.marginMinutes) {
-          btn.className = 'margin-opt py-2 rounded-xl border-2 border-brand-green bg-brand-greenSoft text-brand-greenText text-xs font-bold cursor-pointer';
-        } else {
-          btn.className = 'margin-opt py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold hover:border-brand-green cursor-pointer';
-        }
-      });
     }
 
     function getServiceCategories(cfg = siteConfig) {
@@ -3053,7 +3443,6 @@
                   Sin turnos confirmados en este día (${freeSlots.length} horarios disponibles).
                 </div>
               ` : dayTurns.map(apt => {
-                const isDom = apt.modality === 'domicilio';
                 const cleanPhone = String(apt.clientPhone || '').replace(/\D/g, '');
                 const waUrl = cleanPhone
                   ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`¡Hola ${apt.clientName}! Te escribimos de ${siteConfig.brandSubtitle} por tu turno de ${apt.service} del ${d.dayName} ${d.dayNum} ${d.monthShort} a las ${apt.time} hs.`)}`
@@ -3073,9 +3462,11 @@
                           <p class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate ${apt.completed ? 'line-through text-slate-500' : ''}">
                             ${escapeHtml(apt.clientName)}
                           </p>
-                          <span class="text-[10px] font-bold px-2 py-0.2 rounded-full ${isDom ? 'bg-orange-50 text-brand-coral border border-orange-200' : 'bg-slate-100 text-slate-600'}">
-                            ${isDom ? '🚗 Domicilio' : '🏪 Local'}
-                          </span>
+                          ${apt.duration ? `
+                            <span class="text-[10px] font-bold px-2 py-0.2 rounded-full bg-slate-100 text-slate-600">
+                              ⏱️ ${escapeHtml(apt.duration)}
+                            </span>
+                          ` : ''}
                         </div>
                         <p class="text-[11px] text-slate-600 truncate">
                           ${escapeHtml(apt.service)} · <span class="font-bold text-brand-greenText">${state.showMoney ? formatCurrency(apt.price) : '$•••'}</span>
@@ -3170,23 +3561,11 @@
         return;
       }
 
-      container.innerHTML = dayItems.map((apt, idx) => {
-        const isDomicilio = apt.modality === 'domicilio';
-        const travelMin = Number(apt.travelMin || 5);
-        const distKm = apt.distanceKm || '0,8';
-        const originText = idx === 0
-          ? `${travelMin} min desde tu punto de partida · ${distKm} km · +${state.marginMinutes} margen`
-          : `${travelMin} min de traslado · ${distKm} km · +${state.marginMinutes} margen`;
+      container.innerHTML = dayItems.map(apt => {
+        const durationLabel = apt.duration || '50 min';
 
         return `
           <div class="animate-card space-y-2">
-            ${isDomicilio ? `
-              <div class="ml-12 sm:ml-14 bg-slate-50 border border-slate-200/90 rounded-2xl px-3.5 py-2 flex items-center gap-2 text-[11px] text-slate-600">
-                <span class="text-sm">🚗</span>
-                <span class="font-medium">${escapeHtml(originText)}</span>
-              </div>
-            ` : ''}
-
             <div class="flex items-start gap-2.5 sm:gap-3.5">
               <div class="w-10 sm:w-12 pt-3 text-right shrink-0">
                 <span class="font-display font-bold text-xs sm:text-sm text-slate-700">${escapeHtml(apt.time)}</span>
@@ -3194,7 +3573,7 @@
 
               <div
                 onclick="openDetailModal('${apt.id}')"
-                class="flex-1 bg-white hover:bg-slate-50/90 border ${apt.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-3.5 shadow-2xs transition cursor-pointer space-y-2.5"
+                class="flex-1 bg-white hover:bg-slate-50/90 border ${apt.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-3.5 shadow-2xs transition cursor-pointer space-y-2"
               >
                 <div class="flex items-start justify-between gap-2">
                   <div class="flex items-center gap-2.5 min-w-0">
@@ -3209,9 +3588,9 @@
                         ${apt.completed ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800">Listo</span>` : ''}
                       </div>
                       <p class="text-xs text-slate-500 truncate">${escapeHtml(apt.service)} · ${escapeHtml(apt.staff || siteConfig.proName)}</p>
-                      <p class="text-[11px] font-medium ${isDomicilio ? 'text-brand-coral' : 'text-slate-500'} mt-0.5 flex items-center gap-1 truncate">
-                        <span>📍</span>
-                        <span>${escapeHtml(apt.address || (isDomicilio ? 'A domicilio' : 'En el local'))}</span>
+                      <p class="text-[11px] font-medium text-slate-500 mt-0.5 flex items-center gap-1.5 truncate">
+                        <span>⏱️ ${escapeHtml(durationLabel)}</span>
+                        ${apt.clientPhone ? `<span>· 📱 ${escapeHtml(apt.clientPhone)}</span>` : ''}
                       </p>
                     </div>
                   </div>
@@ -3225,27 +3604,6 @@
                     </span>
                   </div>
                 </div>
-
-                ${isDomicilio ? `
-                  <div class="flex items-center gap-2 pt-1 border-t border-slate-100" onclick="event.stopPropagation()">
-                    <button
-                      type="button"
-                      onclick="openMapModal('${apt.id}')"
-                      class="px-3 py-1.5 rounded-xl bg-brand-dark hover:opacity-90 text-white font-bold text-[11px] flex items-center gap-1.5 transition cursor-pointer"
-                    >
-                      <span>🧭</span>
-                      <span>Cómo llegar</span>
-                    </button>
-                    <a
-                      href="https://waze.com/ul?q=${encodeURIComponent(apt.address || '')}&navigate=yes"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px] transition"
-                    >
-                      Waze
-                    </a>
-                  </div>
-                ` : ''}
               </div>
             </div>
           </div>
@@ -3258,10 +3616,12 @@
       const mediaUrl = (cfg.clientLogoUrl || '').trim();
       const mediaStyle = cfg.clientMediaStyle || 'logo';
       const title = cfg.clientWelcomeTitle || `¡Bienvenida a ${cfg.brandSubtitle}!`;
-      const desc = cfg.clientWelcomeText || 'Reserva tu turno online en segundos.';
+      const rawDesc = cfg.clientWelcomeText || 'Reserva tu turno online en segundos. Elige el día, tu horario disponible y el servicio que prefieras.';
+      const desc = rawDesc.replace(/\s*y si prefieres atención en el local o a domicilio\.?/gi, '.');
       const studioBadge = (cfg.brandSubtitle || 'Estudio').toUpperCase();
       const proName = cfg.proName || 'Lucia';
       const servicesLabel = getServiceCategories(cfg).join(' & ');
+      const locationLabel = cfg.localName || cfg.brandSubtitle || 'En el Estudio';
 
       const igBadgeHtml = cfg.instagramEnabled !== false ? `
         <a
@@ -3279,7 +3639,7 @@
         <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="px-2.5 py-1 rounded-full bg-white/10 text-brand-green text-[10px] font-bold">💅 ${escapeHtml(servicesLabel)}</span>
-            <span class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">📍 Local y Domicilio</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">📍 ${escapeHtml(locationLabel)}</span>
             ${igBadgeHtml}
           </div>
           <button
@@ -3357,7 +3717,7 @@
       bannerEl.innerHTML = buildClientWelcomeCardHtml(siteConfig, true);
     }
 
-    // ==================== ESCAPARATE COMERCIAL CLIENTA (8 MEJORAS) ====================
+    // ==================== ESCAPARATE COMERCIAL CLIENTA ====================
     function selectServiceFromCatalog(srvId) {
       const srv = (siteConfig.servicesCatalog || []).find(s => s.id === srvId);
       if (!srv) return;
@@ -3365,22 +3725,19 @@
       state.clientSelectedServiceId = srv.id;
       state.clientCustomServiceMode = false;
       state.clientSelectedServicePrice = Number(srv.price || 950);
+      state.clientSelectedServiceDuration = srv.duration || '50 min';
 
       renderClientBookingSection();
       document.getElementById('client-booking-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast(`Servicio "${srv.name}" seleccionado (${formatCurrency(srv.price)})`);
+      showToast(`Servicio "${srv.name}" (${srv.duration || '50 min'}) seleccionado`);
     }
 
     function selectCustomClientService() {
       state.clientSelectedServiceId = '';
       state.clientCustomServiceMode = true;
+      state.clientSelectedServiceDuration = '50 min';
       renderClientBookingSection();
       setTimeout(() => document.getElementById('client-booking-service')?.focus(), 80);
-    }
-
-    function setClientBookingModality(mod) {
-      state.clientModality = mod;
-      renderClientBookingSection();
     }
 
     function renderClientShowcaseSection() {
@@ -3591,6 +3948,7 @@
       if (!state.clientCustomServiceMode && catalog.length > 0 && !catalog.some(s => s.id === state.clientSelectedServiceId)) {
         state.clientSelectedServiceId = catalog[0].id;
         state.clientSelectedServicePrice = Number(catalog[0].price || 950);
+        state.clientSelectedServiceDuration = catalog[0].duration || '50 min';
       }
 
       const selectedCatalogSrv = !state.clientCustomServiceMode
@@ -3606,8 +3964,8 @@
           <div class="bg-white rounded-2xl p-3.5 border border-brand-green/40 space-y-1 text-xs">
             <p class="font-display font-extrabold text-sm text-slate-900">${escapeHtml(state.lastClientBooking.clientName)}</p>
             <p class="text-slate-700">📅 <strong>${escapeHtml(state.lastClientBooking.dayLabel)}</strong> a las <strong>${escapeHtml(state.lastClientBooking.time)} hs</strong></p>
-            <p class="text-slate-700">💅 ${escapeHtml(state.lastClientBooking.service)} (${formatCurrency(state.lastClientBooking.price)})</p>
-            <p class="text-slate-600">📍 ${escapeHtml(state.lastClientBooking.modalityLabel)} · con ${escapeHtml(siteConfig.proName)}</p>
+            <p class="text-slate-700">💅 ${escapeHtml(state.lastClientBooking.service)} · ⏱️ ${escapeHtml(state.lastClientBooking.duration || '50 min')} (${formatCurrency(state.lastClientBooking.price)})</p>
+            <p class="text-slate-600">📍 ${escapeHtml(siteConfig.localName || siteConfig.brandSubtitle)} · con ${escapeHtml(siteConfig.proName)}</p>
           </div>
           ${siteConfig.depositEnabled !== false && siteConfig.depositAlias ? `
             <div class="bg-white/95 rounded-2xl p-3 border border-brand-green/50 space-y-1.5">
@@ -3628,7 +3986,7 @@
             </div>
           ` : ''}
           <a
-            href="https://wa.me/${encodeURIComponent((siteConfig.whatsappDefaultPhone || '').replace(/\D/g, ''))}?text=${encodeURIComponent(`¡Hola ${siteConfig.brandSubtitle}! Reservé mi turno de ${state.lastClientBooking.service} el ${state.lastClientBooking.dayLabel} a las ${state.lastClientBooking.time} hs. Soy ${state.lastClientBooking.clientName}.`)}"
+            href="https://wa.me/${encodeURIComponent((siteConfig.whatsappDefaultPhone || '').replace(/\D/g, ''))}?text=${encodeURIComponent(`¡Hola ${siteConfig.brandSubtitle}! Reservé mi turno de ${state.lastClientBooking.service} (${state.lastClientBooking.duration || '50 min'}) el ${state.lastClientBooking.dayLabel} a las ${state.lastClientBooking.time} hs. Soy ${state.lastClientBooking.clientName}.`)}"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-1.5 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs transition shadow-xs"
@@ -3816,6 +4174,7 @@
       ` : '';
 
       const summaryServiceName = selectedCatalogSrv ? selectedCatalogSrv.name : 'Servicio a elección';
+      const summaryServiceDuration = selectedCatalogSrv ? (selectedCatalogSrv.duration || '50 min') : (state.clientSelectedServiceDuration || '50 min');
       const summaryServicePrice = selectedCatalogSrv ? formatCurrency(selectedCatalogSrv.price) : '';
 
       container.innerHTML = confirmationBanner + `
@@ -3872,41 +4231,6 @@
                 </div>
               </div>
 
-              <div>
-                <label class="block font-semibold text-slate-700 mb-1">Modalidad de atención</label>
-                <div class="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onclick="setClientBookingModality('local')"
-                    class="py-2.5 rounded-xl font-bold transition cursor-pointer ${
-                      state.clientModality === 'local'
-                        ? 'border-2 border-brand-green bg-brand-greenSoft text-brand-greenText'
-                        : 'border border-slate-200 bg-white text-slate-600'
-                    }"
-                  >
-                    🏪 En el local
-                  </button>
-                  <button
-                    type="button"
-                    onclick="setClientBookingModality('domicilio')"
-                    class="py-2.5 rounded-xl font-bold transition cursor-pointer ${
-                      state.clientModality === 'domicilio'
-                        ? 'border-2 border-brand-green bg-brand-greenSoft text-brand-greenText'
-                        : 'border border-slate-200 bg-white text-slate-600'
-                    }"
-                  >
-                    🚗 A domicilio
-                  </button>
-                </div>
-              </div>
-
-              ${state.clientModality === 'domicilio' ? `
-                <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Tu dirección para la visita</label>
-                  <input id="client-booking-address" type="text" required placeholder="Ej. Calle y número" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-green text-sm" />
-                </div>
-              ` : ''}
-
               ${siteConfig.depositEnabled !== false && siteConfig.depositAlias ? `
                 <div class="bg-sky-50/90 border border-sky-200/80 rounded-2xl p-3 flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
@@ -3928,7 +4252,7 @@
                 <div class="min-w-0">
                   <span class="text-[10px] uppercase tracking-wider text-brand-green font-bold block">Resumen de tu turno</span>
                   <p class="font-display font-bold text-xs truncate">
-                    ${escapeHtml(dayFormatted)} · ${escapeHtml(state.clientSelectedTime)} hs · ${escapeHtml(summaryServiceName)}
+                    ${escapeHtml(dayFormatted)} · ${escapeHtml(state.clientSelectedTime)} hs · ${escapeHtml(summaryServiceName)} (${escapeHtml(summaryServiceDuration)})
                   </p>
                 </div>
                 ${summaryServicePrice ? `<span class="font-display font-extrabold text-sm text-brand-green shrink-0">${summaryServicePrice}</span>` : ''}
@@ -3963,11 +4287,6 @@
         ? selectedCatalogSrv.name
         : (document.getElementById('client-booking-service')?.value.trim() || '');
 
-      const isDom = state.clientModality === 'domicilio';
-      const address = isDom
-        ? (document.getElementById('client-booking-address')?.value.trim() || 'A domicilio')
-        : 'En el local';
-
       const freeSlots = getAvailableHoursForDate(state.selectedDate);
       const time = state.clientSelectedTime && freeSlots.includes(state.clientSelectedTime)
         ? state.clientSelectedTime
@@ -3982,6 +4301,10 @@
         ? Number(selectedCatalogSrv.price || 950)
         : Number(state.clientSelectedServicePrice || 950);
 
+      const resolvedDuration = selectedCatalogSrv
+        ? (selectedCatalogSrv.duration || '50 min')
+        : (state.clientSelectedServiceDuration || '50 min');
+
       const newApt = {
         id: 'apt-' + Date.now(),
         date: state.selectedDate,
@@ -3990,13 +4313,12 @@
         clientPhone,
         initials: getInitials(clientName),
         service,
+        duration: resolvedDuration,
         category,
         staff: siteConfig.proName || 'Lucia',
         price: resolvedPrice,
-        modality: state.clientModality,
-        address,
-        travelMin: isDom ? 6 : 0,
-        distanceKm: isDom ? '1,1' : '0',
+        modality: 'local',
+        address: siteConfig.localName || 'En el estudio',
         completed: false
       };
 
@@ -4008,9 +4330,9 @@
       state.lastClientBooking = {
         clientName,
         service,
+        duration: resolvedDuration,
         time,
         price: resolvedPrice,
-        modalityLabel: isDom ? `A domicilio (${address})` : 'En el local',
         dayLabel: getFormattedDateLabel(state.selectedDate, true)
       };
       state.clientSelectedTime = '';
@@ -4103,36 +4425,45 @@
       el.classList.remove('flex');
     }
 
-    function setFormModality(mod) {
-      state.formModality = mod;
-      const btnDom = document.getElementById('btn-mod-domicilio');
-      const btnLoc = document.getElementById('btn-mod-local');
-      const addrGroup = document.getElementById('address-field-group');
+    function applyCatalogPresetToAdminForm(srvId) {
+      const catalog = Array.isArray(siteConfig.servicesCatalog) ? siteConfig.servicesCatalog : [];
+      const srv = catalog.find(s => s.id === srvId);
+      if (!srv) return;
 
-      if (mod === 'domicilio') {
-        btnDom.className = 'py-2.5 rounded-xl border-2 border-brand-green bg-brand-greenSoft text-brand-greenText font-bold transition cursor-pointer';
-        btnLoc.className = 'py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold transition cursor-pointer';
-        addrGroup?.classList.remove('hidden');
-      } else {
-        btnLoc.className = 'py-2.5 rounded-xl border-2 border-brand-green bg-brand-greenSoft text-brand-greenText font-bold transition cursor-pointer';
-        btnDom.className = 'py-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 font-semibold transition cursor-pointer';
-        addrGroup?.classList.add('hidden');
-      }
+      const srvInput = document.getElementById('input-service');
+      const durInput = document.getElementById('input-duration');
+      const priceInput = document.getElementById('input-price');
+      const catSelect = document.getElementById('input-category');
+
+      if (srvInput) srvInput.value = srv.name || '';
+      if (durInput) durInput.value = srv.duration || '50 min';
+      if (priceInput) priceInput.value = Number(srv.price || 950);
+      if (catSelect && srv.category) catSelect.value = srv.category;
     }
 
     function openNewAppointmentModal(preselectedHour = '') {
       const dateInput = document.getElementById('input-date');
       const staffSelect = document.getElementById('input-staff');
+      const presetSelect = document.getElementById('input-catalog-preset');
+      const durInput = document.getElementById('input-duration');
+
       if (dateInput) {
         dateInput.value = state.selectedDate;
       }
       if (staffSelect) {
         staffSelect.innerHTML = `<option value="${escapeHtml(siteConfig.proName)}">${escapeHtml(siteConfig.proName)}</option>`;
       }
+      if (presetSelect) {
+        const catalog = Array.isArray(siteConfig.servicesCatalog) ? siteConfig.servicesCatalog : [];
+        presetSelect.innerHTML = `<option value="">-- Personalizado / Escribir manual --</option>` +
+          catalog.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.duration || '50 min')} · ${formatCurrency(s.price)})</option>`).join('');
+      }
+      if (durInput && !durInput.value) {
+        durInput.value = '50 min';
+      }
 
       syncCategorySelects();
       updateAvailableBookingSlots(preselectedHour);
-      setFormModality('domicilio');
       openModal('new-appointment-modal');
     }
 
@@ -4172,11 +4503,8 @@
       const category = document.getElementById('input-category').value;
       const staff = document.getElementById('input-staff').value;
       const service = document.getElementById('input-service').value.trim();
+      const duration = document.getElementById('input-duration')?.value.trim() || '50 min';
       const price = Number(document.getElementById('input-price').value || 0);
-      const isDom = state.formModality === 'domicilio';
-      const address = isDom
-        ? (document.getElementById('input-address').value.trim() || 'Dirección a confirmar')
-        : 'En el local';
 
       if (!clientName || !time || !service) {
         showToast('Completa los campos obligatorios');
@@ -4190,13 +4518,12 @@
         clientName,
         initials: getInitials(clientName),
         service,
+        duration,
         category,
         staff,
         price,
-        modality: state.formModality,
-        address,
-        travelMin: isDom ? 6 : 0,
-        distanceKm: isDom ? '1,0' : '0',
+        modality: 'local',
+        address: siteConfig.localName || 'En el estudio',
         completed: false
       };
 
@@ -4211,6 +4538,18 @@
       closeModal('new-appointment-modal');
       renderAll();
       showToast(`Turno confirmado para ${clientName} (${time} hs)`);
+    }
+
+    function updateAppointmentDuration(aptId, newDuration) {
+      const apt = appointments.find(a => a.id === aptId);
+      if (!apt) return;
+      apt.duration = String(newDuration || '').trim() || '50 min';
+      saveState();
+      if (window.cloudDb && typeof window.cloudDb.saveAppointment === 'function') {
+        window.cloudDb.saveAppointment(apt);
+      }
+      renderAll();
+      showToast(`Tiempo actualizado a ${apt.duration}`);
     }
 
     function openDetailModal(aptId) {
@@ -4231,30 +4570,31 @@
           </div>
         </div>
 
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2 text-xs">
-          <div class="flex justify-between">
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
             <span class="text-slate-500">Fecha y hora:</span>
             <span class="font-bold text-slate-800">${escapeHtml(dayText)} · ${escapeHtml(apt.time)} hs</span>
           </div>
           ${apt.clientPhone ? `
-            <div class="flex justify-between">
+            <div class="flex justify-between items-center">
               <span class="text-slate-500">WhatsApp / Tel:</span>
               <span class="font-bold text-slate-800">${escapeHtml(apt.clientPhone)}</span>
             </div>
           ` : ''}
-          <div class="flex justify-between">
+          <div class="flex justify-between items-center">
             <span class="text-slate-500">Profesional:</span>
             <span class="font-bold text-slate-800">${escapeHtml(apt.staff || siteConfig.proName)}</span>
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-500">Modalidad:</span>
-            <span class="font-bold text-slate-800">${apt.modality === 'domicilio' ? '🚗 A domicilio' : '🏪 En el local'}</span>
+          <div class="flex justify-between items-center gap-2">
+            <span class="text-slate-500">⏱️ Tiempo del servicio:</span>
+            <input
+              type="text"
+              value="${escapeHtml(apt.duration || '50 min')}"
+              onchange="updateAppointmentDuration('${apt.id}', this.value)"
+              class="w-28 px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-right font-bold text-slate-800 focus:outline-none focus:border-brand-green"
+            />
           </div>
-          <div class="flex justify-between">
-            <span class="text-slate-500">Ubicación:</span>
-            <span class="font-bold text-slate-800">${escapeHtml(apt.address)}</span>
-          </div>
-          <div class="flex justify-between">
+          <div class="flex justify-between items-center">
             <span class="text-slate-500">Valor del servicio:</span>
             <span class="font-extrabold text-brand-greenText">${formatCurrency(apt.price)}</span>
           </div>
@@ -4316,22 +4656,6 @@
       showToast(`Turno eliminado — Horario ${removed.time} hs liberado`);
     }
 
-    function openMapModal(aptId) {
-      const apt = appointments.find(a => a.id === aptId);
-      if (!apt) return;
-
-      document.getElementById('map-client-name').textContent = apt.clientName;
-      document.getElementById('map-origin-badge').textContent = siteConfig.localName || 'Tu local';
-      document.getElementById('map-route-pill').textContent = `${apt.travelMin || 5} min · ${apt.distanceKm || '0,8'} km`;
-      document.getElementById('map-client-address').textContent = apt.address;
-
-      const encoded = encodeURIComponent(apt.address || '');
-      document.getElementById('btn-ext-gmaps').href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
-      document.getElementById('btn-ext-waze').href = `https://waze.com/ul?q=${encoded}&navigate=yes`;
-
-      openModal('map-modal');
-    }
-
     function openInfoModal(type) {
       const titleEl = document.getElementById('info-modal-title');
       const bodyEl = document.getElementById('info-modal-body');
@@ -4376,6 +4700,7 @@
         }
       } else if (type === 'notificaciones') {
         titleEl.textContent = 'Notificaciones';
+        const servicesCount = Array.isArray(siteConfig.servicesCatalog) ? siteConfig.servicesCatalog.length : 0;
         bodyEl.innerHTML = `
           <div class="space-y-2.5 text-xs">
             <div class="p-3 rounded-2xl bg-brand-greenSoft/70 border border-brand-green/40">
@@ -4383,8 +4708,8 @@
               <p class="text-slate-700 mt-0.5">Tienes ${appointments.length} turnos activos registrados en tu base de datos.</p>
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-              <p class="font-bold text-slate-800">Margen de traslado activo</p>
-              <p class="text-slate-600 mt-0.5">Se añaden +${state.marginMinutes} min automáticos en visitas a domicilio.</p>
+              <p class="font-bold text-slate-800">Catálogo de servicios activo</p>
+              <p class="text-slate-600 mt-0.5">${servicesCount} servicios configurados con precio y duración editable desde Ajustes.</p>
             </div>
           </div>
         `;
@@ -4397,12 +4722,49 @@
     }
 
     // ==================== AJUSTES: HORARIOS, WHATSAPP, FAQ, IMÁGENES Y BORRADORES ====================
+    function updateHeaderLogoSettingsPreview() {
+      const previewEl = document.getElementById('settings-header-logo-preview');
+      const urlVal = document.getElementById('edit-header-logo-url')?.value.trim() || '';
+      if (!previewEl) return;
+
+      if (urlVal) {
+        previewEl.innerHTML = `<img src="${escapeHtml(urlVal)}" alt="Logo" class="w-full h-full object-cover" />`;
+      } else {
+        previewEl.innerHTML = `
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 19v2" /><path d="M18 19v2" />
+            <path d="M6 15h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2Z" />
+            <path d="M8 15V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8" />
+          </svg>
+        `;
+      }
+    }
+
+    function resetHeaderLogoToDefault() {
+      const input = document.getElementById('edit-header-logo-url');
+      if (input) input.value = '';
+      updateHeaderLogoSettingsPreview();
+      showToast('Ícono original restaurado (guarda para aplicar)');
+    }
+
+    function syncHeaderLogoWithClientCover() {
+      const headerLogo = document.getElementById('edit-header-logo-url')?.value.trim() || '';
+      const clientLogoInput = document.getElementById('edit-client-logo-url');
+      if (clientLogoInput) {
+        clientLogoInput.value = headerLogo;
+        updateClientPresentationPreview();
+        showToast('Logo sincronizado con la Portada de Clientas');
+      }
+    }
+
     function openSettingsModal(scrollToFaq = false) {
+      document.getElementById('edit-header-logo-url').value = siteConfig.headerLogoUrl || '';
+      updateHeaderLogoSettingsPreview();
       document.getElementById('edit-brand-main').value = siteConfig.brandMain || 'Silla';
       document.getElementById('edit-brand-accent').value = siteConfig.brandAccent || 'libre';
       document.getElementById('edit-brand-subtitle').value = siteConfig.brandSubtitle || 'Nogal Estudio';
       document.getElementById('edit-month-label').value = siteConfig.monthLabel || getMonthYearLabel(state.selectedDate);
-      document.getElementById('edit-local-name').value = siteConfig.localName || 'Tu local';
+      document.getElementById('edit-local-name').value = siteConfig.localName || 'En el estudio';
 
       document.getElementById('edit-pro-name').value = siteConfig.proName || 'Lucia';
       document.getElementById('edit-pro-role').value = siteConfig.proRole || 'Uñas & Pedicuría';
@@ -4490,42 +4852,59 @@
 
       const services = Array.isArray(siteConfig.servicesCatalog) ? siteConfig.servicesCatalog : [];
       listEl.innerHTML = services.map((s, idx) => `
-        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-1.5">
+        <div class="bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <input
               type="text"
               value="${escapeHtml(s.name)}"
-              onchange="siteConfig.servicesCatalog[${idx}].name = this.value; saveState();"
+              onchange="siteConfig.servicesCatalog[${idx}].name = this.value; renderClientShowcaseSection(); renderClientBookingSection(); saveState();"
               class="font-bold text-slate-800 text-xs flex-1 focus:outline-none"
             />
             <button
               type="button"
-              onclick="siteConfig.servicesCatalog.splice(${idx}, 1); renderSettingsServicesList(); saveState();"
+              onclick="siteConfig.servicesCatalog.splice(${idx}, 1); renderSettingsServicesList(); renderClientShowcaseSection(); renderClientBookingSection(); saveState();"
               class="text-red-500 hover:text-red-700 text-[11px] font-bold cursor-pointer"
             >
               Quitar
             </button>
           </div>
           <div class="grid grid-cols-3 gap-1.5">
-            <input
-              type="text"
-              value="${escapeHtml(s.category || cats[0])}"
-              onchange="siteConfig.servicesCatalog[${idx}].category = this.value; saveState();"
-              class="px-2 py-1 rounded border border-slate-100 text-[11px] bg-slate-50"
-            />
-            <input
-              type="text"
-              value="${escapeHtml(s.duration || '50 min')}"
-              onchange="siteConfig.servicesCatalog[${idx}].duration = this.value; saveState();"
-              class="px-2 py-1 rounded border border-slate-100 text-[11px] bg-slate-50"
-            />
-            <input
-              type="number"
-              value="${Number(s.price || 0)}"
-              onchange="siteConfig.servicesCatalog[${idx}].price = Number(this.value || 0); saveState();"
-              class="px-2 py-1 rounded border border-slate-100 text-[11px] font-bold bg-slate-50"
-            />
+            <div>
+              <span class="block text-[9px] font-semibold text-slate-400 mb-0.5">Categoría</span>
+              <input
+                type="text"
+                value="${escapeHtml(s.category || cats[0])}"
+                onchange="siteConfig.servicesCatalog[${idx}].category = this.value; renderClientShowcaseSection(); renderClientBookingSection(); saveState();"
+                class="w-full px-2 py-1 rounded border border-slate-200 text-[11px] bg-slate-50"
+              />
+            </div>
+            <div>
+              <span class="block text-[9px] font-semibold text-brand-greenText mb-0.5">⏱️ Tiempo</span>
+              <input
+                type="text"
+                value="${escapeHtml(s.duration || '50 min')}"
+                placeholder="Ej. 50 min"
+                onchange="siteConfig.servicesCatalog[${idx}].duration = this.value.trim() || '50 min'; renderClientShowcaseSection(); renderClientBookingSection(); saveState(); showToast('Tiempo actualizado');"
+                class="w-full px-2 py-1 rounded border border-brand-green/60 text-[11px] font-bold text-slate-800 bg-brand-greenSoft/30 focus:outline-none"
+              />
+            </div>
+            <div>
+              <span class="block text-[9px] font-semibold text-slate-400 mb-0.5">Precio ($)</span>
+              <input
+                type="number"
+                value="${Number(s.price || 0)}"
+                onchange="siteConfig.servicesCatalog[${idx}].price = Number(this.value || 0); renderClientShowcaseSection(); renderClientBookingSection(); saveState();"
+                class="w-full px-2 py-1 rounded border border-slate-200 text-[11px] font-bold bg-slate-50"
+              />
+            </div>
           </div>
+          <input
+            type="text"
+            value="${escapeHtml(s.description || '')}"
+            placeholder="Descripción breve del servicio..."
+            onchange="siteConfig.servicesCatalog[${idx}].description = this.value; renderClientShowcaseSection(); saveState();"
+            class="w-full px-2 py-1 rounded border border-slate-100 text-[10px] text-slate-500 bg-slate-50/70 focus:outline-none"
+          />
         </div>
       `).join('');
     }
@@ -4553,7 +4932,7 @@
       });
 
       document.getElementById('new-srv-name').value = '';
-      document.getElementById('new-srv-duration').value = '';
+      document.getElementById('new-srv-duration').value = '50 min';
       document.getElementById('new-srv-price').value = '';
       document.getElementById('new-srv-desc').value = '';
 
@@ -4981,11 +5360,12 @@
     function handleSaveSiteSettings(event) {
       event.preventDefault();
 
+      siteConfig.headerLogoUrl = document.getElementById('edit-header-logo-url').value.trim();
       siteConfig.brandMain = document.getElementById('edit-brand-main').value.trim() || 'Silla';
       siteConfig.brandAccent = document.getElementById('edit-brand-accent').value.trim() || 'libre';
       siteConfig.brandSubtitle = document.getElementById('edit-brand-subtitle').value.trim() || 'Nogal Estudio';
       siteConfig.monthLabel = document.getElementById('edit-month-label').value.trim() || getMonthYearLabel(state.selectedDate);
-      siteConfig.localName = document.getElementById('edit-local-name').value.trim() || 'Tu local';
+      siteConfig.localName = document.getElementById('edit-local-name').value.trim() || 'En el estudio';
 
       siteConfig.proName = document.getElementById('edit-pro-name').value.trim() || 'Lucia';
       siteConfig.proRole = document.getElementById('edit-pro-role').value.trim() || 'Uñas & Pedicuría';
@@ -5505,7 +5885,7 @@
           ctx.font = '400 24px sans-serif';
           wrapCanvasText(
             ctx,
-            siteConfig.clientWelcomeText || 'Reserva tu turno online en segundos. Elige el día, tu horario disponible y si prefieres atención en el local o a domicilio.',
+            siteConfig.clientWelcomeText || 'Reserva tu turno online en segundos. Elige el día, tu horario disponible y el servicio que prefieras.',
             52,
             290,
             610,
@@ -5521,8 +5901,8 @@
           ctx.fillStyle = accentHex;
           ctx.fillText(servicesLabel, 74, 526);
 
-          const modLabel = '📍 Local y Domicilio';
-          const mPillW = ctx.measureText(modLabel).width + 44;
+          const modLabel = `📍 ${siteConfig.localName || siteConfig.brandSubtitle || 'En el Estudio'}`;
+          const mPillW = Math.min(300, ctx.measureText(modLabel).width + 44);
           drawRoundRect(ctx, 52 + sPillW + 16, 495, mPillW, 48, 24);
           ctx.fillStyle = '#1E2923';
           ctx.fill();
@@ -5633,6 +6013,7 @@
         state.isClientMode = true;
       }
 
+      registerInlineServiceWorker();
       renderAll();
     });
   </script>
